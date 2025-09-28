@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EMT — Coffee Shop</title>
+  <meta name="description" content="EMT — sample coffee shop demo site with menu, cart and contact form." />
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="container header-flex">
+      <div class="brand">
+        <div class="logo">
+          <img src="images/MY_LOGO.jpg" alt="Coffee Logo">
+        </div>
+        <div>
+          <div class="brand-name">EMT Coffee shop</div>
+          <div class="small">Fresh coffee • Cozy vibes</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="left">
+        <h1>Welcome to Bean & Brew — Your neighborhood coffee shop</h1>
+        <p class="small">Hand roasted beans. Friendly baristas. Order online for pick-up or enjoy in our cozy space.</p>
+        <div class="hero-buttons">
+          <button class="btn" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">View Menu</button>
+          <button class="btn secondary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact Us</button>
+        </div>
+      </div>
+      <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=60" alt="coffee"/>
+    </section>
+
+    <!-- Menu -->
+    <section id="menu">
+      <div class="menu-header">
+        <h2>Our Menu</h2>
+        <div class="small">All prices are sample/demo values</div>
+      </div>
+
+      <div class="controls">
+        <div class="search">
+          <input id="search" type="search" placeholder="Search coffee, pastries..." oninput="renderMenu()">
+        </div>
+        <div class="tags">
+          <div class="tag" onclick="filterCategory('All')">All</div>
+          <div class="tag" onclick="filterCategory('Coffee')">Coffee</div>
+          <div class="tag" onclick="filterCategory('Tea')">Tea</div>
+          <div class="tag" onclick="filterCategory('Pastry')">Pastry</div>
+        </div>
+      </div>
+
+      <div id="menuGrid" class="grid"></div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <h2>About Us</h2>
+      <p class="small">Bean & Brew is a demonstration coffee shop website built to show a functional front-end experience including a searchable menu, persistent cart (using localStorage), and a simulated checkout. Use this project as a starting point for building real ordering integrations (Stripe, PayPal, backend API, etc.).</p>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <form id="contactForm" onsubmit="submitContact(event)" class="contact-form">
+        <input id="name" placeholder="Your name" required>
+        <input id="email" type="email" placeholder="Email" required>
+        <textarea id="message" placeholder="Message" rows="4" required></textarea>
+        <div class="contact-actions">
+          <button class="btn" type="submit">Send Message</button>
+          <div id="contactStatus" class="small"></div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Cart -->
+  <div class="cart" id="cartBox">
+    <h4>Your Order</h4>
+    <div id="cartItems"></div>
+    <div class="cart-total">
+      <div class="small">Total</div>
+      <div id="cartTotal" class="total-price">$0.00</div>
+    </div>
+    <div class="cart-actions">
+      <button class="btn" onclick="checkout()">Checkout</button>
+      <button class="btn secondary" onclick="clearCart()">Clear</button>
+    </div>
+    <div id="checkoutMsg" class="small"></div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-flex">
+      <div>
+        <strong>EMT Coffee shop</strong>
+        <div class="small">123 Sample St, Demo City</div>
+      </div>
+      <div class="small">© <span id="year"></span> Bean & Brew — Demo</div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+</body>
+</html>
